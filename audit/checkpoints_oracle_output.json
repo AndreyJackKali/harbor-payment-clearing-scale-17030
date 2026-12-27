@@ -1,0 +1,111 @@
+{
+  "ran_at": "2026-12-27T14:05:57.308167+00:00",
+  "dag_valid": true,
+  "topological_order": [
+    "M1",
+    "M2",
+    "M4",
+    "M3",
+    "M5",
+    "M6"
+  ],
+  "passed": 6,
+  "total": 6,
+  "overall_pass": true,
+  "results": [
+    {
+      "id": "M1",
+      "name": "In-Place WAL Migration, Covering Composite Indexes & Set-Based Batch Reads",
+      "depends_on": [],
+      "checkpoint": "milestones/checkpoints/check_m1.py",
+      "started_at": "2026-12-27T14:05:54.176286+00:00",
+      "finished_at": "2026-12-27T14:05:54.685405+00:00",
+      "elapsed_sec": 0.509,
+      "passed": true,
+      "exit_code": 0,
+      "stdout": "M1 PASS",
+      "stderr": ""
+    },
+    {
+      "id": "M2",
+      "name": "Binary-Indexed As-Of FX Matcher & Precompiled Progressive Tiered Pricing",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "milestones/checkpoints/check_m2.py",
+      "started_at": "2026-12-27T14:05:54.685471+00:00",
+      "finished_at": "2026-12-27T14:05:55.185704+00:00",
+      "elapsed_sec": 0.5,
+      "passed": true,
+      "exit_code": 0,
+      "stdout": "M2 PASS comparisons=19592",
+      "stderr": ""
+    },
+    {
+      "id": "M4",
+      "name": "Dual Entry/Byte-Bounded LRU+TTL Snapshot Cache with Single-Flight Coalescing",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "milestones/checkpoints/check_m4.py",
+      "started_at": "2026-12-27T14:05:55.185761+00:00",
+      "finished_at": "2026-12-27T14:05:55.533161+00:00",
+      "elapsed_sec": 0.347,
+      "passed": true,
+      "exit_code": 0,
+      "stdout": "M4 PASS",
+      "stderr": ""
+    },
+    {
+      "id": "M3",
+      "name": "Lock-Free Pre-Computation, Multilateral Hot-Account Netting & Atomic Anti-Overdraft Commit",
+      "depends_on": [
+        "M1",
+        "M2"
+      ],
+      "checkpoint": "milestones/checkpoints/check_m3.py",
+      "started_at": "2026-12-27T14:05:55.533248+00:00",
+      "finished_at": "2026-12-27T14:05:56.050349+00:00",
+      "elapsed_sec": 0.517,
+      "passed": true,
+      "exit_code": 0,
+      "stdout": "M3 PASS",
+      "stderr": ""
+    },
+    {
+      "id": "M5",
+      "name": "Streaming Chunked All-or-Nothing Acquirer File Ingestor with Idempotent Volume Rollups",
+      "depends_on": [
+        "M1",
+        "M3"
+      ],
+      "checkpoint": "milestones/checkpoints/check_m5.py",
+      "started_at": "2026-12-27T14:05:56.050399+00:00",
+      "finished_at": "2026-12-27T14:05:56.498852+00:00",
+      "elapsed_sec": 0.448,
+      "passed": true,
+      "exit_code": 0,
+      "stdout": "M5 PASS",
+      "stderr": ""
+    },
+    {
+      "id": "M6",
+      "name": "Priority SLA Admission Control, Double-Entry Zero-Sum Verifier & Unified Capacity CLI",
+      "depends_on": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "checkpoint": "milestones/checkpoints/check_m6.py",
+      "started_at": "2026-12-27T14:05:56.498903+00:00",
+      "finished_at": "2026-12-27T14:05:57.308045+00:00",
+      "elapsed_sec": 0.809,
+      "passed": true,
+      "exit_code": 0,
+      "stdout": "M6 PASS",
+      "stderr": ""
+    }
+  ]
+}

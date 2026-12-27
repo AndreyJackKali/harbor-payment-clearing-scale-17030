@@ -1,0 +1,55 @@
+{
+  "task_id": "clearingscale-08017",
+  "problem_id": 17030,
+  "title": "ClearingScale: Payment Clearing & Settlement Performance & Capacity Engineering",
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "In-Place WAL Migration, Covering Composite Indexes & Set-Based Batch Reads",
+      "depends_on": [],
+      "modules": ["clearingscale/db.py", "clearingscale/repository.py"],
+      "checkpoint": "milestones/checkpoints/check_m1.py",
+      "summary": "Idempotently migrate v1 rollback-journal DB to WAL schema v2 with covering composite indexes and <=6 set-based SELECT queries per batch while preserving DEFAULT_STD fallback and (effective_ts, id) FX tie-breaking."
+    },
+    {
+      "id": "M2",
+      "name": "Binary-Indexed As-Of FX Matcher & Precompiled Progressive Tiered Pricing",
+      "depends_on": ["M1"],
+      "modules": ["clearingscale/pricing.py"],
+      "checkpoint": "milestones/checkpoints/check_m2.py",
+      "summary": "Cut O(N*(F+T)) linear FX/tier scans to O(N*(log F + log T)) (<=35,000 comparisons on 2,000 trades) with 0 minor-unit drift under ROUND_HALF_EVEN conservation."
+    },
+    {
+      "id": "M3",
+      "name": "Lock-Free Pre-Computation, Multilateral Hot-Account Netting & Atomic Anti-Overdraft Commit",
+      "depends_on": ["M1", "M2"],
+      "modules": ["clearingscale/netting.py"],
+      "checkpoint": "milestones/checkpoints/check_m3.py",
+      "summary": "Aggregate merchant and shared PLAT_CLEARING/PLAT_RESERVE deltas outside write locks, lock canonically sorted accounts with bounded busy retry, prevent negative reserve overdrafts and double-settlement under 8-thread contention."
+    },
+    {
+      "id": "M4",
+      "name": "Dual Entry/Byte-Bounded LRU+TTL Snapshot Cache with Single-Flight Coalescing",
+      "depends_on": ["M1"],
+      "modules": ["clearingscale/cache.py"],
+      "checkpoint": "milestones/checkpoints/check_m4.py",
+      "summary": "Enforce strict max_entries and max_bytes true-LRU eviction, exact age >= ttl_sec expiration, oversized-item bypass, and thread-safe per-key Single-Flight loader coalescing."
+    },
+    {
+      "id": "M5",
+      "name": "Streaming Chunked All-or-Nothing Acquirer File Ingestor with Idempotent Volume Rollups",
+      "depends_on": ["M1", "M3"],
+      "modules": ["clearingscale/ingestor.py"],
+      "checkpoint": "milestones/checkpoints/check_m5.py",
+      "summary": "Stream large JSONL acquirer manifests in bounded memory (<=6 MB peak), roll back malformed chunks atomically, protect SETTLED trades immutably, and apply (+new - old) idempotent daily volume deltas."
+    },
+    {
+      "id": "M6",
+      "name": "Priority SLA Admission Control, Double-Entry Zero-Sum Verifier & Unified Capacity CLI",
+      "depends_on": ["M1", "M2", "M3", "M4", "M5"],
+      "modules": ["clearingscale/admission.py", "clearingscale/engine.py", "clearingscale/cli.py"],
+      "checkpoint": "milestones/checkpoints/check_m6.py",
+      "summary": "Protect RTGS_URGENT and T0_INSTANT tiers via urgent token/slot reserves, shed excess T1_BATCH cleanly, drain in strict priority order, enforce zero-sum double-entry conservation, and expose all 5 CLI subcommands."
+    }
+  ]
+}

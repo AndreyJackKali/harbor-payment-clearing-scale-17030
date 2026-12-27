@@ -1,0 +1,194 @@
+[
+  {
+    "id": "MUT-01",
+    "milestone": "M1",
+    "file": "clearingscale/db.py",
+    "target": "jmode = str(conn.execute(\"PRAGMA journal_mode = WAL\").fetchone()[0]).lower()",
+    "replacement": "jmode = str(conn.execute(\"PRAGMA journal_mode = DELETE\").fetchone()[0]).lower()",
+    "description": "Keep rollback journal instead of migrating database to WAL mode"
+  },
+  {
+    "id": "MUT-02",
+    "milestone": "M1",
+    "file": "clearingscale/db.py",
+    "target": "\"ix_fx_pair_eff_id\": (\n        \"CREATE INDEX IF NOT EXISTS ix_fx_pair_eff_id \"\n        \"ON fx_rates(pair, effective_ts, id)\"\n    ),",
+    "replacement": "\"ix_fx_pair_eff_id\": \"SELECT 1\",",
+    "description": "Omit composite FX covering index ix_fx_pair_eff_id so FX queries degrade to table scan"
+  },
+  {
+    "id": "MUT-03",
+    "milestone": "M1",
+    "file": "clearingscale/repository.py",
+    "target": "LEFT JOIN plans p ON p.plan_id = m.plan_id",
+    "replacement": "INNER JOIN plans p ON p.plan_id = m.plan_id",
+    "description": "INNER JOIN silently drops trades whose merchant references an unmapped plan_id instead of falling back to DEFAULT_STD"
+  },
+  {
+    "id": "MUT-04",
+    "milestone": "M1",
+    "file": "clearingscale/repository.py",
+    "target": "f\"FROM fx_rates WHERE pair IN ({x_marks}) ORDER BY pair ASC, effective_ts ASC, id ASC\"",
+    "replacement": "f\"FROM fx_rates WHERE pair IN ({x_marks}) ORDER BY pair ASC, effective_ts ASC, id DESC\"",
+    "description": "Invert FX id tie-break order so duplicate effective_ts picks oldest revision id instead of newest"
+  },
+  {
+    "id": "MUT-05",
+    "milestone": "M2",
+    "file": "clearingscale/pricing.py",
+    "target": "return q + 1 if (q & 1) else q",
+    "replacement": "return q + 1",
+    "description": "Use round-half-up instead of bankers ROUND_HALF_EVEN on exact midpoint ties"
+  },
+  {
+    "id": "MUT-06",
+    "milestone": "M2",
+    "file": "clearingscale/pricing.py",
+    "target": "if ts_list[mid] <= trade_ts:",
+    "replacement": "if ts_list[mid] < trade_ts:",
+    "description": "Miss FX quotes whose effective_ts equals trade_ts exactly"
+  },
+  {
+    "id": "MUT-07",
+    "milestone": "M2",
+    "file": "clearingscale/pricing.py",
+    "target": "fee = max(mp.min_fee_minor, min(mp.max_fee_minor, raw_fee))",
+    "replacement": "fee = raw_fee",
+    "description": "Omit min_fee_minor and max_fee_minor fee clamping"
+  },
+  {
+    "id": "MUT-08",
+    "milestone": "M2",
+    "file": "clearingscale/pricing.py",
+    "target": "running_vol[tr.merchant_id] = end_vol",
+    "replacement": "running_vol[tr.merchant_id] = prior",
+    "description": "Fail to advance intra-batch cumulative merchant volume across progressive fee brackets"
+  },
+  {
+    "id": "MUT-09",
+    "milestone": "M3",
+    "file": "clearingscale/netting.py",
+    "target": "if pre_commit_hook is not None:\n            pre_commit_hook()",
+    "replacement": "pass",
+    "description": "Skip pre_commit_hook execution outside transaction (or fail hook contract)"
+  },
+  {
+    "id": "MUT-10",
+    "milestone": "M3",
+    "file": "clearingscale/netting.py",
+    "target": "\"WHERE account_id = ? AND (balance_minor + ?) >= 0\"",
+    "replacement": "\"WHERE account_id = ? AND (? IS NOT NULL)\"",
+    "description": "Remove atomic SQL non-negative balance guard on PLAT_CLEARING debit so concurrent batches overdraft below zero"
+  },
+  {
+    "id": "MUT-11",
+    "milestone": "M3",
+    "file": "clearingscale/netting.py",
+    "target": "account_deltas[acct] = (prev_ccy, prev_d + delta)",
+    "replacement": "account_deltas[acct] = (prev_ccy, delta)",
+    "description": "Overwrite intra-batch account delta instead of summing multilateral net postings across trades"
+  },
+  {
+    "id": "MUT-12",
+    "milestone": "M3",
+    "file": "clearingscale/netting.py",
+    "target": "if still_pending != len(trade_ids):",
+    "replacement": "if still_pending < 0:",
+    "description": "Do not re-check inside write transaction whether trades were concurrently settled by another worker"
+  },
+  {
+    "id": "MUT-13",
+    "milestone": "M4",
+    "file": "clearingscale/cache.py",
+    "target": "return (now - entry.inserted_at) >= self.ttl_sec",
+    "replacement": "return (now - entry.inserted_at) > self.ttl_sec",
+    "description": "Serve stale cache entry when age equals ttl_sec exactly"
+  },
+  {
+    "id": "MUT-14",
+    "milestone": "M4",
+    "file": "clearingscale/cache.py",
+    "target": "            self._store.move_to_end(key, last=True)\n            self.hits += 1\n            return ent.value\n\n    def put(",
+    "replacement": "            self.hits += 1\n            return ent.value\n\n    def put(",
+    "description": "Degrade cache eviction from true LRU to FIFO by not refreshing recency on get() hit"
+  },
+  {
+    "id": "MUT-15",
+    "milestone": "M4",
+    "file": "clearingscale/cache.py",
+    "target": "len(self._store) >= self.max_entries or (self._bytes + size) > self.max_bytes",
+    "replacement": "len(self._store) >= self.max_entries",
+    "description": "Enforce only max_entries while ignoring max_bytes budget"
+  },
+  {
+    "id": "MUT-16",
+    "milestone": "M4",
+    "file": "clearingscale/cache.py",
+    "target": "call = self._inflight.get(key)",
+    "replacement": "call = None",
+    "description": "Disable Single-Flight coalescing so concurrent cache misses stampede the loader"
+  },
+  {
+    "id": "MUT-17",
+    "milestone": "M5",
+    "file": "clearingscale/ingestor.py",
+    "target": "if prev is not None and prev[2] == \"SETTLED\":\n                        c_skip += 1\n                        continue",
+    "replacement": "if False:\n                        continue",
+    "description": "Overwrite already-SETTLED trades during manifest replay"
+  },
+  {
+    "id": "MUT-18",
+    "milestone": "M5",
+    "file": "clearingscale/ingestor.py",
+    "target": "delta = rec[\"amount_minor\"] - old_amt",
+    "replacement": "delta = rec[\"amount_minor\"]",
+    "description": "Double-count merchant_daily_volume on PENDING trade upsert by forgetting to subtract old_amt"
+  },
+  {
+    "id": "MUT-19",
+    "milestone": "M5",
+    "file": "clearingscale/ingestor.py",
+    "target": "conn.execute(\"ROLLBACK\")",
+    "replacement": "conn.execute(\"COMMIT\")",
+    "description": "Commit valid prefix of a corrupted chunk instead of atomic chunk rollback"
+  },
+  {
+    "id": "MUT-20",
+    "milestone": "M5",
+    "file": "clearingscale/ingestor.py",
+    "target": "for line in fh:\n                    if line.strip():\n                        yield line",
+    "replacement": "yield from [x for x in fh.read().splitlines() if x.strip()]",
+    "description": "Eagerly materialize entire JSONL file string in memory instead of line streaming"
+  },
+  {
+    "id": "MUT-21",
+    "milestone": "M6",
+    "file": "clearingscale/admission.py",
+    "target": "t1_used + sub.trade_count <= self.standard_cap_trades",
+    "replacement": "t1_used + sub.trade_count <= self.window_capacity_trades",
+    "description": "Remove urgent reserve cap so T1_BATCH traffic consumes RTGS_URGENT and T0_INSTANT reserved capacity"
+  },
+  {
+    "id": "MUT-22",
+    "milestone": "M6",
+    "file": "clearingscale/admission.py",
+    "target": "key=lambda s: (PRIORITY_RANKS.get(s.priority, 99), s.submitted_ts, s.batch_id)",
+    "replacement": "key=lambda s: (s.submitted_ts, s.batch_id)",
+    "description": "Admit and drain batches in FIFO timestamp order instead of priority SLA rank"
+  },
+  {
+    "id": "MUT-23",
+    "milestone": "M6",
+    "file": "clearingscale/engine.py",
+    "target": "valid = len(imbalances) == 0 and len(neg_map) == 0 and broken_trades == 0",
+    "replacement": "valid = True",
+    "description": "Bypass double-entry ledger zero-sum conservation verification"
+  },
+  {
+    "id": "MUT-24",
+    "milestone": "M6",
+    "file": "clearingscale/cli.py",
+    "target": "\"conservation_ok\": cons[\"valid\"],",
+    "replacement": "\"conservation_ok\": False,",
+    "description": "Break CLI capacity-report conservation status output"
+  }
+]

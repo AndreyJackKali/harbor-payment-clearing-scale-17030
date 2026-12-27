@@ -1,0 +1,253 @@
+{
+  "generated_at": "2026-12-27T14:10:30.163338+00:00",
+  "test_cmd": "HARBOR_APP_DIR=$PWD python -I -B -m pytest -q --tb=line -p no:cacheprovider /tests/test_legacy_correctness.py /tests/test_outputs.py",
+  "total_mutants": 24,
+  "killed": 24,
+  "survived": 0,
+  "invalid": 0,
+  "kill_rate": 1.0,
+  "min_kill_rate": 0.95,
+  "overall_pass": true,
+  "results": [
+    {
+      "id": "MUT-01",
+      "milestone": "M1",
+      "file": "clearingscale/db.py",
+      "description": "Keep rollback journal instead of migrating database to WAL mode",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "/tests/test_outputs.py:43: AssertionError: assert 'delete' == 'wal'",
+      "elapsed_sec": 10.233
+    },
+    {
+      "id": "MUT-02",
+      "milestone": "M1",
+      "file": "clearingscale/db.py",
+      "description": "Omit composite FX covering index ix_fx_pair_eff_id so FX queries degrade to table scan",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "FAILED ../../../tests/test_outputs.py::test_m1_covering_indexes_eliminate_full_table_scans_on_hot_queries",
+      "elapsed_sec": 11.393
+    },
+    {
+      "id": "MUT-03",
+      "milestone": "M1",
+      "file": "clearingscale/repository.py",
+      "description": "INNER JOIN silently drops trades whose merchant references an unmapped plan_id instead of falling back to DEFAULT_STD",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "/tests/test_legacy_correctness.py:88: AssertionError: assert 58 == 60",
+      "elapsed_sec": 10.861
+    },
+    {
+      "id": "MUT-04",
+      "milestone": "M1",
+      "file": "clearingscale/repository.py",
+      "description": "Invert FX id tie-break order so duplicate effective_ts picks oldest revision id instead of newest",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "FAILED ../../../tests/test_outputs.py::test_m1_set_based_load_batch_context_uses_at_most_6_selects[500]",
+      "elapsed_sec": 11.614
+    },
+    {
+      "id": "MUT-05",
+      "milestone": "M2",
+      "file": "clearingscale/pricing.py",
+      "description": "Use round-half-up instead of bankers ROUND_HALF_EVEN on exact midpoint ties",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "FAILED ../../../tests/test_legacy_correctness.py::test_round_half_even_bankers_ties",
+      "elapsed_sec": 7.487
+    },
+    {
+      "id": "MUT-06",
+      "milestone": "M2",
+      "file": "clearingscale/pricing.py",
+      "description": "Miss FX quotes whose effective_ts equals trade_ts exactly",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "FAILED ../../../tests/test_outputs.py::test_m2_comparison_budget_speed_and_zero_minor_unit_drift",
+      "elapsed_sec": 7.341
+    },
+    {
+      "id": "MUT-07",
+      "milestone": "M2",
+      "file": "clearingscale/pricing.py",
+      "description": "Omit min_fee_minor and max_fee_minor fee clamping",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "/tests/test_legacy_correctness.py:62: AssertionError: assert 10 == 25",
+      "elapsed_sec": 10.581
+    },
+    {
+      "id": "MUT-08",
+      "milestone": "M2",
+      "file": "clearingscale/pricing.py",
+      "description": "Fail to advance intra-batch cumulative merchant volume across progressive fee brackets",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "FAILED ../../../tests/test_outputs.py::test_m2_comparison_budget_speed_and_zero_minor_unit_drift",
+      "elapsed_sec": 9.758
+    },
+    {
+      "id": "MUT-09",
+      "milestone": "M3",
+      "file": "clearingscale/netting.py",
+      "description": "Skip pre_commit_hook execution outside transaction (or fail hook contract)",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "FAILED ../../../tests/test_outputs.py::test_m3_pre_commit_hook_runs_outside_write_transaction",
+      "elapsed_sec": 9.544
+    },
+    {
+      "id": "MUT-10",
+      "milestone": "M3",
+      "file": "clearingscale/netting.py",
+      "description": "Remove atomic SQL non-negative balance guard on PLAT_CLEARING debit so concurrent batches overdraft below zero",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "/tests/test_legacy_correctness.py:115: AssertionError: assert 'SETTLED' == 'INSUFFICIENT_LIQUIDITY'",
+      "elapsed_sec": 11.796
+    },
+    {
+      "id": "MUT-11",
+      "milestone": "M3",
+      "file": "clearingscale/netting.py",
+      "description": "Overwrite intra-batch account delta instead of summing multilateral net postings across trades",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "/tests/test_outputs.py:255: AssertionError: assert 8 == 5",
+      "elapsed_sec": 13.871
+    },
+    {
+      "id": "MUT-12",
+      "milestone": "M3",
+      "file": "clearingscale/netting.py",
+      "description": "Do not re-check inside write transaction whether trades were concurrently settled by another worker",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "/tests/test_outputs.py:297: AssertionError: assert 4 == 1",
+      "elapsed_sec": 11.413
+    },
+    {
+      "id": "MUT-13",
+      "milestone": "M4",
+      "file": "clearingscale/cache.py",
+      "description": "Serve stale cache entry when age equals ttl_sec exactly",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "/tests/test_outputs.py:347: AssertionError: assert {'rate': 1084500} is None",
+      "elapsed_sec": 11.665
+    },
+    {
+      "id": "MUT-14",
+      "milestone": "M4",
+      "file": "clearingscale/cache.py",
+      "description": "Degrade cache eviction from true LRU to FIFO by not refreshing recency on get() hit",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "/tests/test_outputs.py:320: AssertionError: assert 'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB' is None",
+      "elapsed_sec": 11.609
+    },
+    {
+      "id": "MUT-15",
+      "milestone": "M4",
+      "file": "clearingscale/cache.py",
+      "description": "Enforce only max_entries while ignoring max_bytes budget",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "FAILED ../../../tests/test_outputs.py::test_m4_true_lru_eviction_and_strict_byte_and_entry_bounds",
+      "elapsed_sec": 10.688
+    },
+    {
+      "id": "MUT-16",
+      "milestone": "M4",
+      "file": "clearingscale/cache.py",
+      "description": "Disable Single-Flight coalescing so concurrent cache misses stampede the loader",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "FAILED ../../../tests/test_outputs.py::test_m4_single_flight_coalesces_16_concurrent_misses_into_1_loader_call",
+      "elapsed_sec": 10.766
+    },
+    {
+      "id": "MUT-17",
+      "milestone": "M5",
+      "file": "clearingscale/ingestor.py",
+      "description": "Overwrite already-SETTLED trades during manifest replay",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "FAILED ../../../tests/test_outputs.py::test_m5_bad_record_rolls_back_entire_chunk_and_protects_settled_trades_and_volume",
+      "elapsed_sec": 9.105
+    },
+    {
+      "id": "MUT-18",
+      "milestone": "M5",
+      "file": "clearingscale/ingestor.py",
+      "description": "Double-count merchant_daily_volume on PENDING trade upsert by forgetting to subtract old_amt",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "/tests/test_outputs.py:457: AssertionError: Expected idempotent (+2500 - 2000) -> 3500, got 5500",
+      "elapsed_sec": 13.241
+    },
+    {
+      "id": "MUT-19",
+      "milestone": "M5",
+      "file": "clearingscale/ingestor.py",
+      "description": "Commit valid prefix of a corrupted chunk instead of atomic chunk rollback",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "/tests/test_outputs.py:442: AssertionError: Valid prefix of failed chunk must be rolled back atomically",
+      "elapsed_sec": 10.879
+    },
+    {
+      "id": "MUT-20",
+      "milestone": "M5",
+      "file": "clearingscale/ingestor.py",
+      "description": "Eagerly materialize entire JSONL file string in memory instead of line streaming",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "/tests/test_outputs.py:413: AssertionError: Peak memory 19429453 exceeded 6 MB streaming bound",
+      "elapsed_sec": 11.151
+    },
+    {
+      "id": "MUT-21",
+      "milestone": "M6",
+      "file": "clearingscale/admission.py",
+      "description": "Remove urgent reserve cap so T1_BATCH traffic consumes RTGS_URGENT and T0_INSTANT reserved capacity",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "/tests/test_outputs.py:516: AssertionError: assert ['S_ONLY_1', 'S_ONLY_2'] == ['S_ONLY_1']",
+      "elapsed_sec": 11.379
+    },
+    {
+      "id": "MUT-22",
+      "milestone": "M6",
+      "file": "clearingscale/admission.py",
+      "description": "Admit and drain batches in FIFO timestamp order instead of priority SLA rank",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "/tests/test_outputs.py:506: AssertionError: assert ['B_STD_1', '...1', 'B_STD_3'] == ['B_RTGS_1', ...1', 'B_STD_3']",
+      "elapsed_sec": 11.306
+    },
+    {
+      "id": "MUT-23",
+      "milestone": "M6",
+      "file": "clearingscale/engine.py",
+      "description": "Bypass double-entry ledger zero-sum conservation verification",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "FAILED ../../../tests/test_outputs.py::test_m6_verify_ledger_detects_imbalance_and_cli_exits_nonzero",
+      "elapsed_sec": 11.61
+    },
+    {
+      "id": "MUT-24",
+      "milestone": "M6",
+      "file": "clearingscale/cli.py",
+      "description": "Break CLI capacity-report conservation status output",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "FAILED ../../../tests/test_outputs.py::test_m6_cli_end_to_end_migrate_ingest_settle_verify_and_capacity_report",
+      "elapsed_sec": 12.513
+    }
+  ]
+}

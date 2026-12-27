@@ -1,0 +1,30 @@
+version = "1.0"
+
+[metadata]
+name = "clearingscale-08017"
+title = "ClearingScale: high-throughput multi-currency merchant clearing, tiered fee settlement, and reserve netting engine"
+title_zh = "多币种商户清分、阶梯计费与备付金轧差高性能清结算引擎"
+problem_id = 17030
+category = "performance-and-capacity-engineering"
+domain = "payment-clearing-and-settlement"
+difficulty = "expert"
+language = "python"
+license = "Apache-2.0"
+tags = ["python", "sqlite", "payment-clearing", "settlement", "netting", "performance", "concurrency", "capacity"]
+milestones = 6
+
+[agent]
+timeout_sec = 28800.0
+
+[verifier]
+environment_mode = "separate"
+network_mode = "no-network"
+timeout_sec = 900.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 600.0
+workdir = "/app"
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096

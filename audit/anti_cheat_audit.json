@@ -1,0 +1,53 @@
+{
+  "audited_at": "2026-12-27T14:15:11.065907+00:00",
+  "repo": "/home/ubuntu/gemini neon/gemini4-neon-vps-autonomy/workspace/clawhunt_17030_clearingscale",
+  "docker_image": "clearingscale-17030:v1",
+  "skip_docker": false,
+  "passed": 7,
+  "total": 7,
+  "overall_pass": true,
+  "checks": [
+    {
+      "id": "AC-01",
+      "name": "No reference solution, verifier tests, or audit artifacts inside environment/",
+      "passed": true,
+      "details": "leaked=[]"
+    },
+    {
+      "id": "AC-02",
+      "name": "Built Docker image contains strictly baseline code (no solution or grader files)",
+      "passed": true,
+      "details": "app_files=15, leaked=[]"
+    },
+    {
+      "id": "AC-03",
+      "name": "Zero credentials, private keys, PII, or external runtime URLs",
+      "passed": true,
+      "details": "secret_hits=[], external_runtime_urls=[]"
+    },
+    {
+      "id": "AC-04",
+      "name": "instruction.md present, substantive, and free of verifier/solution leakage",
+      "passed": true,
+      "details": "exists=True, chars=8660, leak_terms=[]"
+    },
+    {
+      "id": "AC-05",
+      "name": "Harbor task.toml enforces version 1.0 + separate no-network verifier container",
+      "passed": true,
+      "details": "exists=True, v1=True, separate=True, no_network=True"
+    },
+    {
+      "id": "AC-06",
+      "name": "Anti-gaming: tests/test.sh gates reward.txt on real tests and solve.sh never touches verifier",
+      "passed": true,
+      "details": "writes_reward=True, both_branches=True, solve_spoofs_reward=False"
+    },
+    {
+      "id": "AC-07",
+      "name": "Apache-2.0 LICENSE and PROVENANCE_AND_LICENSE.md present and complete",
+      "passed": true,
+      "details": "license_ok=True, provenance_ok=True, prov_chars=3249"
+    }
+  ]
+}

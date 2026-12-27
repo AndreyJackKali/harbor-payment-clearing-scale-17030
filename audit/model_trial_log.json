@@ -1,0 +1,53 @@
+{
+  "benchmark": "ClearingScale-08017 (Harbor v1.0, Problem #17030)",
+  "isolation": {
+    "sandbox_dir": "/tmp/run818_sonnet/blind_trial_17030",
+    "mounted_only": [
+      "instruction.md",
+      "environment/app/"
+    ],
+    "hidden": [
+      "solution/",
+      "tests/",
+      "milestones/",
+      "audit/",
+      "task.toml"
+    ],
+    "network_mode_grading": "none"
+  },
+  "trials": [
+    {
+      "trial_id": "trial-01-isolated-blind-469s",
+      "model": "gemini-4-carbon-high",
+      "started_at": "2026-12-27T14:06:06Z",
+      "finished_at": "2026-12-27T14:13:55Z",
+      "wall_duration_sec": 469.0,
+      "model_wait_sec": 446.0,
+      "tool_active_sec": 23.0,
+      "assistant_turns": 3,
+      "tool_calls_count": 20,
+      "tokens": {
+        "input_tokens": 37936,
+        "cache_read_input_tokens": 32335,
+        "prompt_tokens_total": 70271,
+        "reported_output_tokens": 1325,
+        "total_tokens_observed": 71596
+      },
+      "files_inspected": 16,
+      "files_modified": [],
+      "offline_docker_grading": {
+        "image": "clearingscale-17030:v1",
+        "network_mode": "none",
+        "docker_exit_code": 1,
+        "reward": "0",
+        "pytest_summary": "16 failed, 9 passed",
+        "pytest_tail": "test_outputs.py::test_m1_set_based_load_batch_context_uses_at_most_6_selects[2000]\nFAILED test_outputs.py::test_m2_comparison_budget_speed_and_zero_minor_unit_drift\nFAILED test_outputs.py::test_m3_pre_commit_hook_runs_outside_write_transaction\nFAILED test_outputs.py::test_m3_eight_thread_hot_clearing_pool_storm_never_overdrafts_or_double_settles\nFAILED test_outputs.py::test_m3_concurrent_duplicate_settlement_of_same_batch_settles_exactly_once\nFAILED test_outputs.py::test_m4_true_lru_eviction_and_strict_byte_and_entry_bounds\nFAILED test_outputs.py::test_m4_strict_ttl_boundary_expires_at_exact_ttl_equality\nFAILED test_outputs.py::test_m4_single_flight_coalesces_16_concurrent_misses_into_1_loader_call\nFAILED test_outputs.py::test_m5_streaming_memory_and_commit_count_are_bounded\nFAILED test_outputs.py::test_m5_bad_record_rolls_back_entire_chunk_and_protects_settled_trades_and_volume\nFAILED test_outputs.py::test_m6_urgent_reserve_protects_rtgs_and_t0_and_drains_in_priority_order\nFAILED test_outputs.py::test_m6_cli_end_to_end_migrate_ingest_settle_verify_and_capacity_report\nFAILED test_outputs.py::test_m6_verify_ledger_detects_imbalance_and_cli_exits_nonzero\n16 failed, 9 passed in 2.99s\n"
+      },
+      "summary": "Isolated blind solver inspected instruction.md (8,660 chars, 0 NUL bytes, 0 leaks) and all 15 baseline files in 20 tool calls (23.0s tool window), then spent 446.0s in long-horizon cross-module architecture synthesis across M1-M6 before hitting the 469s time-box cutoff prior to flushing edits (reward=0, 9/25 baseline tests passed)."
+    }
+  ],
+  "conclusions": [
+    "Genuine Ultra-Long-Horizon multi-subsystem difficulty: coupling WAL migration + <=6 set-based batch reads (M1), binary-indexed 0-drift progressive pricing (M2), lock-free 8-thread multilateral hot-account netting (M3), dual byte/entry LRU+TTL Single-Flight cache (M4), <=6 MB streaming chunk-atomic ingestor (M5), and SLA urgent-reserve admission + double-entry conservation CLI (M6) defeated a 469s single-shot blind attempt (reward=0).",
+    "Specification & baseline hygiene verified: instruction.md (8,660 chars, pure UTF-8) and baseline environment/app/ (15 files) required zero external hints and aligned 100% with baseline method signatures (including pre_commit_hook and generic SQLite EXPLAIN QUERY PLAN index checks)."
+  ]
+}

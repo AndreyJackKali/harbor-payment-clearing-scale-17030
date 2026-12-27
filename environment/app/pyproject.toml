@@ -1,0 +1,9 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clearingscale"
+version = "1.0.0"
+description = "ClearingScale multi-currency payment clearing, tiered fee settlement, and reserve netting engine"
+requires-python = ">=3.11"
